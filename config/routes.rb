@@ -13,4 +13,16 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  root "pages#home"
+  resources :shops, only: [ :show, :new, :create, :edit, :update ] do
+    resources :products, only: [ :new, :create, :edit, :update, :destroy ]
+  end
+
+  resources :products, only: [ :index, :show ] do
+    collection { get :search }
+  end
+
+  resources :wishlists, only: [ :create, :destroy ]
+
+  get :discover, to: "discovery#index"
 end
