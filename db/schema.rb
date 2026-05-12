@@ -1,0 +1,94 @@
+# This file is auto-generated from the current state of the database. Instead
+# of editing this file, please use the migrations feature of Active Record to
+# incrementally modify your database, and then regenerate this schema definition.
+#
+# This file is the source Rails uses to define your schema when running `bin/rails
+# db:schema:load`. When creating a new database, `bin/rails db:schema:load` tends to
+# be faster and is potentially less error prone than running all of your
+# migrations from scratch. Old migrations may fail to apply correctly if those
+# migrations use external dependencies or application code.
+#
+# It's strongly recommended that you check this file into your version control system.
+
+ActiveRecord::Schema[8.1].define(version: 2026_05_12_223441) do
+  create_table "friendly_id_slugs", force: :cascade do |t|
+    t.datetime "created_at"
+    t.string "scope"
+    t.string "slug", null: false
+    t.integer "sluggable_id", null: false
+    t.string "sluggable_type", limit: 50
+    t.index ["slug", "sluggable_type", "scope"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_scope", unique: true
+    t.index ["slug", "sluggable_type"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type"
+    t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
+  end
+
+  create_table "products", force: :cascade do |t|
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.decimal "price", precision: 10, scale: 2, null: false
+    t.string "publisher"
+    t.integer "quantity", default: 1
+    t.integer "release_year"
+    t.integer "shop_id", null: false
+    t.string "slug"
+    t.integer "status", default: 0
+    t.string "title", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_products_on_created_at", order: :desc
+    t.index ["shop_id", "slug"], name: "index_products_on_shop_id_and_slug", unique: true
+    t.index ["shop_id", "status"], name: "index_products_on_shop_id_and_status"
+    t.index ["shop_id"], name: "index_products_on_shop_id"
+  end
+
+  create_table "sessions", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "ip_address"
+    t.datetime "updated_at", null: false
+    t.string "user_agent"
+    t.integer "user_id", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "shops", force: :cascade do |t|
+    t.boolean "active", default: true
+    t.string "address"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "instagram"
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.string "whatsapp"
+    t.index ["user_id", "slug"], name: "index_shops_on_user_id_and_slug", unique: true
+    t.index ["user_id"], name: "index_shops_on_user_id"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "email_address", null: false
+    t.string "password_digest", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email_address"], name: "index_users_on_email_address", unique: true
+  end
+
+  create_table "wishlists", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "product_id"
+    t.integer "shop_id", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["product_id"], name: "index_wishlists_on_product_id"
+    t.index ["shop_id"], name: "index_wishlists_on_shop_id"
+    t.index ["user_id", "product_id"], name: "index_wishlists_on_user_id_and_product_id", unique: true
+    t.index ["user_id"], name: "index_wishlists_on_user_id"
+  end
+
+  add_foreign_key "products", "shops"
+  add_foreign_key "sessions", "users"
+  add_foreign_key "shops", "users"
+  add_foreign_key "wishlists", "products"
+  add_foreign_key "wishlists", "shops"
+  add_foreign_key "wishlists", "users"
+end

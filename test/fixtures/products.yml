@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  shop: one
+  title: MyString
+  slug: MyString
+  description: MyText
+  price: 9.99
+  status: 1
+  quantity: 1
+  publisher: MyString
+  category: MyString
+  release_year: 1
+
+two:
+  shop: two
+  title: MyString
+  slug: MyString
+  description: MyText
+  price: 9.99
+  status: 1
+  quantity: 1
+  publisher: MyString
+  category: MyString
+  release_year: 1
