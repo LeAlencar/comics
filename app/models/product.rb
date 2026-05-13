@@ -3,7 +3,8 @@ class Product < ApplicationRecord
   friendly_id :title, use: :slugged
   has_many :wishlists, dependent: :destroy
   belongs_to :shop
-  enum status: { available: 0, pre_order: 1, sold_out: 2 }
+
+  enum :status, { available: 0, pre_order: 1, sold_out: 2 }
 
   validates :title, :price, presence: true
   validates :price, numericality: { greater_than: 0 }

@@ -1,0 +1,29 @@
+<div class="max-w-6xl mx-auto p-6">
+  <div class="grid grid-cols-3 gap-6 mb-12">
+    <% if @shop.logo.attached? %>
+      <%= image_tag @shop.logo, class: "w-full h-64 object-cover rounded-lg" %>
+    <% end %>
+
+    <div class="col-span-2">
+      <h1 class="text-4xl font-bold mb-2"><%= @shop.name %></h1>
+      <p class="text-gray-600 mb-4"><%= @shop.description %></p>
+
+      <div class="space-y-1 text-sm">
+        <p>📍 <%= @shop.address %></p>
+        <p>💬 <%= link_to "WhatsApp", "https://wa.me/#{@shop.whatsapp}", class: "text-blue-600" if @shop.whatsapp %></p>
+        <p>📸 <%= link_to "@#{@shop.instagram}", "https://instagram.com/#{@shop.instagram}", class: "text-blue-600" if @shop.instagram %></p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="text-2xl font-bold mb-6">Products</h2>
+  <div class="grid grid-cols-4 gap-4">
+    <% @products.each do |product| %>
+      <%= render "products/card", product: product, shop: @shop %>
+    <% end %>
+  </div>
+
+  <div class="mt-8">
+    <%= paginate @products %>
+  </div>
+</div>

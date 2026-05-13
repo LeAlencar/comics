@@ -1,0 +1,44 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="grid grid-cols-2 gap-8">
+    <div>
+      <% if @product.cover_image.attached? %>
+        <%= image_tag @product.cover_image, class: "w-full rounded-lg" %>
+      <% end %>
+    </div>
+
+    <div class="space-y-6">
+      <h1 class="text-3xl font-bold"><%= @product.title %></h1>
+
+      <p class="text-xl font-semibold text-green-600">
+        $<%= number_with_precision(@product.price, precision: 2) %>
+      </p>
+
+      <div class="space-y-2 text-sm">
+        <p><strong>Shop:</strong> <%= link_to @shop.name, @shop, class: "text-blue-600" %></p>
+        <p><strong>Status:</strong> <%= @product.status.titleize %></p>
+        <p><strong>Publisher:</strong> <%= @product.publisher %></p>
+        <p><strong>Category:</strong> <%= @product.category %></p>
+        <% if @product.release_year %>
+          <p><strong>Year:</strong> <%= @product.release_year %></p>
+        <% end %>
+      </div>
+
+      <% if @product.description.present? %>
+        <div class="bg-gray-50 p-4 rounded">
+          <%= simple_format(@product.description) %>
+        </div>
+      <% end %>
+
+      <% if user_signed_in? %>
+        <%= button_to "💔 Save", wishlists_path(product_id: @product.id, shop_id: @shop.id),
+            method: :post, class: "btn btn-primary w-full" %>
+
+        <%= link_to "Reserve on WhatsApp",
+            "https://wa.me/#{@shop.whatsapp}?text=I%20am%20interested%20in:%20#{@product.title}",
+            class: "btn btn-success w-full", target: "_blank" %>
+      <% else %>
+        <p class="text-center"><%= link_to "Sign in", new_session_path %> to save products</p>
+      <% end %>
+    </div>
+  </div>
+</div>
