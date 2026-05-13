@@ -61,14 +61,14 @@ class ShopsControllerTest < ActionDispatch::IntegrationTest
   test "should not allow edit if not owner" do
     other_user = User.create!(email_address: "other@example.com", password: "Password123!")
     shop = other_user.shops.create!(name: "Indie", slug: "indie")
-    
+
     get edit_shop_url(shop)
     assert_redirected_to root_path
   end
 
   test "should update shop" do
     shop = @user.shops.create!(name: "Original", slug: "original")
-    
+
     patch shop_url(shop), params: {
       shop: { name: "Updated Name" }
     }

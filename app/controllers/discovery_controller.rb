@@ -1,5 +1,6 @@
 class DiscoveryController < ApplicationController
   def index
-    @shops = Shop.all
+    @new_arrivals = Product.includes(:shop).recent.available.limit(12)
+    @shops = Shop.includes(:products).active.limit(8)
   end
 end
