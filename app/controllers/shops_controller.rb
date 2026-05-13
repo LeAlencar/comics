@@ -3,7 +3,7 @@ class ShopsController < ApplicationController
   before_action :set_shop, only: [ :show, :edit, :update ]
 
   def show
-    @products = @shop.products.recent.limit(20)
+    @products = @shop.products.recent.page(params[:page]).per(20)
   end
 
   def new
