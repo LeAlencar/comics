@@ -1,4 +1,5 @@
 class ProductsController < ApplicationController
+  allow_unauthenticated_access only: [ :index, :show, :search ]
   before_action :require_user, except: [ :index, :show ]
   before_action :set_shop, except: [ :index, :show ]
   before_action :set_product, only: [ :edit, :update, :destroy ]
@@ -15,11 +16,11 @@ class ProductsController < ApplicationController
   def search
     @query = params[:q]
     @products = Product.includes(:shop)
-      .where("title ILIKE ? OR publisher ILIKE ?", "%#{@query}%", "%#{@query}%")
+      .where("title LIKE ? OR publisher LIKE ?", "%#{@query}%", "%#{@query}%")
       .page(params[:page])
       .per(20)
 
-    render :index
+    render :search
   end
 
   def new

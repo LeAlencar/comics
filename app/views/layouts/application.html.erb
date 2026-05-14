@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-theme="light">
+<html data-theme="retro">
   <head>
     <title><%= content_for(:title) || "ComicShops" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,21 +16,51 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="min-h-screen bg-base-100">
-    <div class="navbar bg-base-100 border-b border-base-200 px-4">
+  <body class="min-h-screen bg-base-100 flex flex-col">
+    <div class="navbar bg-base-100 border-b border-base-300 px-6 sticky top-0 z-50 shadow-md">
       <div class="navbar-start">
-        <%= link_to "🦸 ComicShops", root_path, class: "btn btn-ghost text-xl font-bold" %>
+        <%= link_to root_path, class: "btn btn-ghost text-xl font-bold gap-1" do %>
+          <span>🦸</span> ComicShops
+        <% end %>
       </div>
 
-      <div class="navbar-end gap-2">
-        <%= link_to "Discover", discover_path, class: "btn btn-ghost btn-sm" %>
+      <div class="navbar-center hidden md:flex">
+        <%= form_with url: search_products_path, method: :get, class: "w-72" do |f| %>
+          <label class="input input-bordered input-sm flex items-center gap-2 w-full">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+            </svg>
+            <%= f.text_field :q, placeholder: "Search comics...", class: "grow bg-transparent outline-none text-sm" %>
+          </label>
+        <% end %>
+      </div>
+
+      <div class="navbar-end gap-1">
+        <%= link_to "Discover", discover_path, class: "btn btn-ghost btn-sm hidden md:inline-flex" %>
         <% if user_signed_in? %>
           <% if current_user.shops.any? %>
             <%= link_to "My Shop", current_user.shops.first, class: "btn btn-ghost btn-sm" %>
           <% else %>
             <%= link_to "Open a Shop", new_shop_path, class: "btn btn-ghost btn-sm" %>
           <% end %>
-          <%= button_to "Sign out", session_path, method: :delete, class: "btn btn-ghost btn-sm text-error" %>
+          <div class="dropdown dropdown-end">
+            <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar placeholder">
+              <div class="bg-primary text-primary-content rounded-full w-8">
+                <span class="text-xs"><%= current_user.email_address[0].upcase %></span>
+              </div>
+            </div>
+            <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow border border-base-200">
+              <li class="menu-title text-xs"><%= current_user.email_address %></li>
+              <% if current_user.shops.any? %>
+                <li><%= link_to "My Shop", current_user.shops.first %></li>
+              <% else %>
+                <li><%= link_to "Open a Shop", new_shop_path %></li>
+              <% end %>
+              <li>
+                <%= button_to "Sign out", session_path, method: :delete, class: "text-error text-left w-full" %>
+              </li>
+            </ul>
+          </div>
         <% else %>
           <%= link_to "Sign in", new_session_path, class: "btn btn-ghost btn-sm" %>
           <%= link_to "Sign up", new_registration_path, class: "btn btn-primary btn-sm" %>
@@ -39,18 +69,31 @@
     </div>
 
     <% if notice %>
-      <div role="alert" class="alert alert-success rounded-none">
+      <div role="alert" class="alert alert-success rounded-none py-2 px-6">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
         <span><%= notice %></span>
       </div>
     <% end %>
     <% if alert %>
-      <div role="alert" class="alert alert-error rounded-none">
+      <div role="alert" class="alert alert-error rounded-none py-2 px-6">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
         <span><%= alert %></span>
       </div>
     <% end %>
 
-    <main>
+    <main class="flex-1">
       <%= yield %>
     </main>
+
+    <footer class="footer footer-center bg-base-200 text-base-content p-6 mt-12">
+      <div class="flex flex-col items-center gap-1">
+        <p class="font-semibold">🦸 ComicShops</p>
+        <p class="text-sm text-base-content/60">Discover comic book shops near you</p>
+      </div>
+    </footer>
   </body>
 </html>

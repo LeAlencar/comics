@@ -1,4 +1,5 @@
 class ShopsController < ApplicationController
+  allow_unauthenticated_access only: [ :show ]
   before_action :require_user, except: [ :show ]
   before_action :set_shop, only: [ :show, :edit, :update ]
 

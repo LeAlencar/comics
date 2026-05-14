@@ -1,14 +1,68 @@
-<div class="hero min-h-[70vh] bg-base-200">
-  <div class="hero-content text-center">
-    <div class="max-w-md">
-      <h1 class="text-5xl font-bold">Welcome to ComicShops</h1>
-      <p class="py-6 text-base-content/70">
-        Discover comic book shops, browse their latest collections, and connect with sellers near you.
+<%# Hero %>
+<div class="hero min-h-[75vh]" style="background: linear-gradient(135deg, oklch(var(--p)/0.15) 0%, oklch(var(--b2)) 60%, oklch(var(--s)/0.1) 100%);">
+  <div class="hero-content text-center py-20">
+    <div class="max-w-2xl">
+      <div class="badge badge-primary badge-lg mb-6 gap-2 py-3 px-4 font-semibold">
+        🦸 The comic book marketplace
+      </div>
+      <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6 tracking-tight">
+        Find your next<br>
+        <span class="text-primary underline decoration-wavy decoration-4 underline-offset-4">comic adventure</span>
+      </h1>
+      <p class="text-lg text-base-content/60 mb-10 max-w-md mx-auto leading-relaxed">
+        Discover independent comic book shops, browse their collections, and connect directly with sellers.
       </p>
-      <%= link_to "Discover Shops", discover_path, class: "btn btn-primary btn-lg" %>
-      <% unless user_signed_in? %>
-        <%= link_to "Open a Shop", new_registration_path, class: "btn btn-outline btn-lg ml-2" %>
-      <% end %>
+      <div class="flex flex-wrap gap-3 justify-center">
+        <%= link_to "Browse Shops →", discover_path, class: "btn btn-primary btn-lg shadow-lg" %>
+        <% if !user_signed_in? %>
+          <%= link_to "Open a Shop", new_registration_path, class: "btn btn-outline btn-lg" %>
+        <% elsif current_user.shops.none? %>
+          <%= link_to "Open Your Shop", new_shop_path, class: "btn btn-outline btn-lg" %>
+        <% end %>
+      </div>
     </div>
+  </div>
+</div>
+
+<%# Features %>
+<div class="bg-base-200 py-16 px-6">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-2">Why ComicShops?</h2>
+    <p class="text-center text-base-content/50 mb-10">Everything you need to discover and sell comics</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card bg-base-100 shadow-md hover:shadow-lg transition-shadow border border-base-300">
+        <div class="card-body items-center text-center gap-3">
+          <div class="text-5xl">🔍</div>
+          <h3 class="card-title text-lg">Discover Shops</h3>
+          <p class="text-base-content/60 text-sm">Browse independent comic book shops and their full catalogues in one place.</p>
+        </div>
+      </div>
+      <div class="card bg-base-100 shadow-md hover:shadow-lg transition-shadow border border-base-300">
+        <div class="card-body items-center text-center gap-3">
+          <div class="text-5xl">💬</div>
+          <h3 class="card-title text-lg">Direct Contact</h3>
+          <p class="text-base-content/60 text-sm">Reserve comics directly via WhatsApp. Build a real relationship with your local shop.</p>
+        </div>
+      </div>
+      <div class="card bg-base-100 shadow-md hover:shadow-lg transition-shadow border border-base-300">
+        <div class="card-body items-center text-center gap-3">
+          <div class="text-5xl">🏪</div>
+          <h3 class="card-title text-lg">Open Your Shop</h3>
+          <p class="text-base-content/60 text-sm">List your shop for free, add your inventory, and reach more comic fans in minutes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%# CTA %>
+<div class="py-16 px-6 text-center bg-primary text-primary-content">
+  <h2 class="text-3xl font-black mb-3">Ready to dive in?</h2>
+  <p class="mb-8 opacity-75 text-lg">Join the community of comic shops and readers.</p>
+  <div class="flex gap-3 justify-center flex-wrap">
+    <%= link_to "Discover Comics →", discover_path, class: "btn btn-lg bg-primary-content text-primary border-0 hover:bg-primary-content/90 shadow-lg" %>
+    <% unless user_signed_in? %>
+      <%= link_to "Sign up free", new_registration_path, class: "btn btn-lg btn-outline text-primary-content border-primary-content hover:bg-primary-content hover:text-primary" %>
+    <% end %>
   </div>
 </div>

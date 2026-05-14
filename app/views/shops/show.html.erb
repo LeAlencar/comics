@@ -1,32 +1,55 @@
-<div class="max-w-6xl mx-auto p-6">
-  <%# Shop header %>
-  <div class="card bg-base-100 border border-base-200 shadow-sm mb-8">
-    <div class="card-body">
-      <div class="flex flex-col md:flex-row gap-6">
-        <% if @shop.logo.attached? %>
-          <%= image_tag @shop.logo, class: "w-40 h-40 object-cover rounded-xl shrink-0" %>
-        <% else %>
-          <div class="w-40 h-40 bg-base-200 rounded-xl flex items-center justify-center text-4xl shrink-0">🦸</div>
-        <% end %>
+<div class="max-w-6xl mx-auto px-6 py-8">
+  <%# Breadcrumb %>
+  <div class="text-sm breadcrumbs mb-6 text-base-content/60">
+    <ul>
+      <li><%= link_to "Home", root_path %></li>
+      <li><%= link_to "Discover", discover_path %></li>
+      <li class="text-base-content"><%= @shop.name %></li>
+    </ul>
+  </div>
 
-        <div class="flex-1">
-          <div class="flex items-start justify-between">
+  <%# Shop header card %>
+  <div class="card bg-base-100 border border-base-300 shadow-md mb-10">
+    <div class="card-body">
+      <div class="flex flex-col md:flex-row gap-6 items-start">
+        <div class="shrink-0">
+          <% if @shop.logo.attached? %>
+            <%= image_tag @shop.logo, class: "w-28 h-28 object-cover rounded-2xl shadow" %>
+          <% else %>
+            <div class="w-28 h-28 bg-base-200 rounded-2xl flex items-center justify-center text-5xl shadow">🏪</div>
+          <% end %>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-2">
             <h1 class="text-3xl font-bold"><%= @shop.name %></h1>
             <% if current_user == @shop.user %>
-              <%= link_to "Edit Shop", edit_shop_path(@shop), class: "btn btn-ghost btn-sm" %>
+              <div class="flex gap-2">
+                <%= link_to edit_shop_path(@shop), class: "btn btn-outline btn-sm" do %>
+                  ✏️ Edit Shop
+                <% end %>
+                <%= link_to new_shop_product_path(@shop), class: "btn btn-primary btn-sm" do %>
+                  + Add Product
+                <% end %>
+              </div>
             <% end %>
           </div>
-          <p class="text-base-content/60 mt-2 mb-4"><%= @shop.description %></p>
 
-          <div class="flex flex-wrap gap-3 text-sm">
+          <p class="text-base-content/60 mb-4"><%= @shop.description %></p>
+
+          <div class="flex flex-wrap gap-4 text-sm">
             <% if @shop.address.present? %>
-              <span>📍 <%= @shop.address %></span>
+              <span class="flex items-center gap-1 text-base-content/60">📍 <%= @shop.address %></span>
             <% end %>
             <% if @shop.whatsapp.present? %>
-              <%= link_to "💬 WhatsApp", "https://wa.me/#{@shop.whatsapp}", class: "link link-success", target: "_blank" %>
+              <%= link_to "https://wa.me/#{@shop.whatsapp}", class: "flex items-center gap-1 link link-success", target: "_blank" do %>
+                💬 WhatsApp
+              <% end %>
             <% end %>
             <% if @shop.instagram.present? %>
-              <%= link_to "📸 @#{@shop.instagram}", "https://instagram.com/#{@shop.instagram}", class: "link link-info", target: "_blank" %>
+              <%= link_to "https://instagram.com/#{@shop.instagram}", class: "flex items-center gap-1 link link-info", target: "_blank" do %>
+                📸 @<%= @shop.instagram %>
+              <% end %>
             <% end %>
           </div>
         </div>
@@ -36,7 +59,10 @@
 
   <%# Products grid %>
   <div class="flex items-center justify-between mb-6">
-    <h2 class="text-2xl font-bold">Products</h2>
+    <h2 class="text-2xl font-bold">
+      Products
+      <span class="text-base font-normal text-base-content/40 ml-2"><%= @products.total_count rescue @products.count %> items</span>
+    </h2>
     <% if current_user == @shop.user %>
       <%= link_to "+ Add Product", new_shop_product_path(@shop), class: "btn btn-primary btn-sm" %>
     <% end %>
@@ -48,16 +74,21 @@
         <%= render "products/card", product: product, shop: @shop %>
       <% end %>
     </div>
-    <div class="mt-8 flex justify-center">
+    <div class="mt-10 flex justify-center">
       <%= paginate @products %>
     </div>
   <% else %>
-    <div class="text-center py-16 text-base-content/40">
+    <div class="text-center py-20 border border-dashed border-base-300 rounded-2xl text-base-content/40">
       <p class="text-5xl mb-4">📦</p>
-      <p class="text-lg">No products yet.</p>
+      <p class="text-lg font-medium">No products yet</p>
       <% if current_user == @shop.user %>
-        <%= link_to "Add your first product", new_shop_product_path(@shop), class: "btn btn-primary mt-4" %>
+        <p class="text-sm mt-1 mb-4">Add your first product to start selling.</p>
+        <%= link_to "+ Add Product", new_shop_product_path(@shop), class: "btn btn-primary" %>
       <% end %>
     </div>
   <% end %>
+
+  <div class="mt-8">
+    <%= link_to "← Back to Discover", discover_path, class: "btn btn-ghost btn-sm" %>
+  </div>
 </div>

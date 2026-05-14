@@ -14,7 +14,7 @@ Rails.application.routes.draw do
 
   root "pages#home"
   resources :shops, only: [ :show, :new, :create, :edit, :update ] do
-    resources :products, only: [ :new, :create, :edit, :update, :destroy ]
+    resources :products, only: [ :show, :new, :create, :edit, :update, :destroy ]
   end
 
   resources :products, only: [ :index, :show ] do

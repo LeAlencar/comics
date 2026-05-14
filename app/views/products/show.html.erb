@@ -1,60 +1,85 @@
-<div class="max-w-4xl mx-auto p-6">
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="max-w-5xl mx-auto px-6 py-8">
+  <%# Breadcrumb %>
+  <div class="text-sm breadcrumbs mb-6 text-base-content/60">
+    <ul>
+      <li><%= link_to "Home", root_path %></li>
+      <li><%= link_to @shop.name, @shop %></li>
+      <li class="text-base-content"><%= @product.title %></li>
+    </ul>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+    <%# Image %>
     <div>
       <% if @product.cover_image.attached? %>
-        <%= image_tag @product.cover_image, class: "w-full rounded-xl shadow" %>
+        <%= image_tag @product.cover_image, class: "w-full rounded-2xl shadow-lg object-cover" %>
       <% else %>
-        <div class="w-full aspect-square bg-base-200 rounded-xl flex items-center justify-center text-base-content/40">
-          No image
+        <div class="w-full aspect-[3/4] bg-base-200 rounded-2xl flex items-center justify-center text-6xl">
+          📚
         </div>
       <% end %>
     </div>
 
-    <div class="flex flex-col gap-4">
-      <h1 class="text-3xl font-bold"><%= @product.title %></h1>
-
-      <p class="text-2xl font-bold text-success">
-        $<%= number_with_precision(@product.price, precision: 2) %>
-      </p>
-
+    <%# Details %>
+    <div class="flex flex-col gap-5">
       <div class="flex flex-wrap gap-2">
-        <span class="badge badge-outline"><%= @product.status.titleize %></span>
         <% if @product.recently_added? %>
           <span class="badge badge-primary">New</span>
         <% end %>
-      </div>
-
-      <div class="text-sm space-y-1">
-        <p><span class="font-medium">Shop:</span>
-          <%= link_to @shop.name, @shop, class: "link link-primary" %>
-        </p>
-        <p><span class="font-medium">Publisher:</span> <%= @product.publisher %></p>
-        <p><span class="font-medium">Category:</span> <%= @product.category %></p>
-        <% if @product.release_year %>
-          <p><span class="font-medium">Year:</span> <%= @product.release_year %></p>
+        <span class="badge badge-outline"><%= @product.status.titleize %></span>
+        <% if @product.category.present? %>
+          <span class="badge badge-ghost"><%= @product.category %></span>
         <% end %>
       </div>
 
+      <div>
+        <h1 class="text-4xl font-bold leading-tight"><%= @product.title %></h1>
+        <% if @product.publisher.present? %>
+          <p class="text-base-content/50 mt-1"><%= @product.publisher %><%= " · #{@product.release_year}" if @product.release_year %></p>
+        <% end %>
+      </div>
+
+      <p class="text-4xl font-extrabold text-primary">
+        $<%= number_with_precision(@product.price, precision: 2) %>
+      </p>
+
       <% if @product.description.present? %>
-        <div class="bg-base-200 rounded-lg p-4 text-sm">
+        <div class="prose prose-sm max-w-none text-base-content/70">
           <%= simple_format(@product.description) %>
         </div>
       <% end %>
 
-      <div class="flex flex-col gap-2 mt-2">
+      <div class="divider my-0"></div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <span class="text-base-content/50">Sold by</span>
+        <%= link_to @shop.name, @shop, class: "font-semibold link link-primary" %>
+        <% if @shop.address.present? %>
+          <span class="text-base-content/40">· 📍 <%= @shop.address %></span>
+        <% end %>
+      </div>
+
+      <div class="flex flex-col gap-3">
         <% if user_signed_in? %>
-          <%= button_to "♡ Save to Wishlist", wishlists_path(product_id: @product.id, shop_id: @shop.id),
-              method: :post, class: "btn btn-primary w-full" %>
+          <%= button_to wishlists_path(product_id: @product.id, shop_id: @shop.id),
+              method: :post, class: "btn btn-primary btn-lg w-full" do %>
+            ♡ Save to Wishlist
+          <% end %>
           <% if @shop.whatsapp.present? %>
-            <%= link_to "💬 Reserve on WhatsApp",
-                "https://wa.me/#{@shop.whatsapp}?text=I%20am%20interested%20in:%20#{CGI.escape(@product.title)}",
-                class: "btn btn-success w-full", target: "_blank" %>
+            <%= link_to "https://wa.me/#{@shop.whatsapp}?text=I%20am%20interested%20in:%20#{CGI.escape(@product.title)}",
+                class: "btn btn-success btn-lg w-full", target: "_blank" do %>
+              💬 Reserve on WhatsApp
+            <% end %>
           <% end %>
         <% else %>
-          <div class="alert alert-info">
-            <%= link_to "Sign in", new_session_path, class: "link font-medium" %> to save or reserve products.
+          <div class="alert border border-base-300">
+            <span>Want this?</span>
+            <%= link_to "Sign in", new_session_path, class: "btn btn-sm btn-primary" %>
+            <span class="text-base-content/50 text-sm">to save or contact the shop.</span>
           </div>
         <% end %>
+
+        <%= link_to "← Back to #{@shop.name}", @shop, class: "btn btn-ghost btn-sm mt-1" %>
       </div>
     </div>
   </div>

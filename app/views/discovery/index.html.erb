@@ -1,30 +1,71 @@
-<div class="max-w-6xl mx-auto p-6">
-  <div class="text-center mb-12">
-    <h1 class="text-4xl font-bold mb-2">Discover Comics</h1>
-    <p class="text-base-content/60">Browse the latest from your favourite shops</p>
+<div class="bg-base-200 border-b border-base-300 px-6 py-8 mb-8">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-black">Discover Comics</h1>
+      <p class="text-base-content/60 mt-1">Browse the latest from independent shops</p>
+    </div>
+    <%= form_with url: search_products_path, method: :get, class: "w-full md:w-80" do |f| %>
+      <label class="input input-bordered bg-base-100 flex items-center gap-2 shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+        </svg>
+        <%= f.text_field :q, placeholder: "Search comics...", class: "grow bg-transparent outline-none" %>
+      </label>
+    <% end %>
   </div>
+</div>
 
-  <section class="mb-12">
-    <h2 class="text-2xl font-bold mb-6">🆕 New Arrivals</h2>
-    <%# populated later %>
-  </section>
+<div class="max-w-6xl mx-auto px-6 pb-10">
 
-  <section>
-    <h2 class="text-2xl font-bold mb-6">📚 Featured Shops</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <% @shops.each do |shop| %>
-        <div class="card bg-base-100 border border-base-200 shadow-sm hover:shadow-md transition-shadow">
-          <div class="card-body">
-            <h3 class="card-title text-base">
-              <%= link_to shop.name, shop, class: "link link-hover" %>
-            </h3>
-            <p class="text-sm text-base-content/60"><%= truncate(shop.description, length: 100) %></p>
-            <div class="card-actions justify-end mt-2">
-              <%= link_to "Visit", shop, class: "btn btn-outline btn-sm" %>
+  <%# New Arrivals %>
+  <% if @new_arrivals.any? %>
+    <section class="mb-12">
+      <div class="flex items-center gap-2 mb-6">
+        <h2 class="text-2xl font-bold">New Arrivals</h2>
+        <span class="badge badge-primary">Fresh</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <% @new_arrivals.each do |product| %>
+          <%= render "products/card", product: product, shop: product.shop %>
+        <% end %>
+      </div>
+    </section>
+    <div class="divider"></div>
+  <% end %>
+
+  <%# Featured Shops %>
+  <section class="mt-8">
+    <h2 class="text-2xl font-bold mb-6">Featured Shops</h2>
+    <% if @shops.any? %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <% @shops.each do |shop| %>
+          <div class="card bg-base-100 border border-base-200 shadow-sm hover:shadow-md transition-shadow">
+            <figure class="h-24 bg-base-200">
+              <% if shop.logo.attached? %>
+                <%= image_tag shop.logo, class: "w-full h-full object-cover" %>
+              <% else %>
+                <span class="text-4xl">🏪</span>
+              <% end %>
+            </figure>
+            <div class="card-body p-4">
+              <h3 class="card-title text-base">
+                <%= link_to shop.name, shop, class: "link link-hover" %>
+              </h3>
+              <p class="text-xs text-base-content/60 line-clamp-2"><%= shop.description %></p>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-xs text-base-content/40"><%= shop.products.count %> products</span>
+                <%= link_to "Visit →", shop, class: "btn btn-outline btn-xs" %>
+              </div>
             </div>
           </div>
-        </div>
-      <% end %>
-    </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="text-center py-20 text-base-content/40">
+        <p class="text-5xl mb-4">🏪</p>
+        <p>No shops yet. Be the first!</p>
+        <%= link_to "Open a Shop", new_registration_path, class: "btn btn-primary mt-4" %>
+      </div>
+    <% end %>
   </section>
 </div>
