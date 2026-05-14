@@ -1,4 +1,13 @@
-<div>
-  <h1 class="font-bold text-4xl">Products#index</h1>
-  <p>Find me in app/views/products/index.html.erb</p>
-</div>
+<%= turbo_frame_tag "product_results" do %>
+  <%= form_with url: products_search_path, method: :get do |f| %>
+    <%= f.text_field :q, placeholder: "Search comics...",
+        class: "w-full px-4 py-2 border rounded",
+        data: { turbo_frame: "product_results" } %>
+  <% end %>
+
+  <div class="grid grid-cols-4 gap-4 mt-6">
+    <% @products.each do |product| %>
+      <%= render "products/card", product: product, shop: product.shop %>
+    <% end %>
+  </div>
+<% end %>

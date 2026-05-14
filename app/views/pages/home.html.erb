@@ -1,5 +1,14 @@
-<div class="max-w-4xl mx-auto mt-10 text-center">
-  <h1 class="text-4xl font-bold mb-4">Welcome to ComicShops</h1>
-  <p class="text-lg text-gray-600 mb-8">Discover and browse comic book shops.</p>
-  <%= link_to "Discover Shops", discover_path, class: "bg-blue-600 text-white px-6 py-3 rounded font-semibold" %>
+<div class="hero min-h-[70vh] bg-base-200">
+  <div class="hero-content text-center">
+    <div class="max-w-md">
+      <h1 class="text-5xl font-bold">Welcome to ComicShops</h1>
+      <p class="py-6 text-base-content/70">
+        Discover comic book shops, browse their latest collections, and connect with sellers near you.
+      </p>
+      <%= link_to "Discover Shops", discover_path, class: "btn btn-primary btn-lg" %>
+      <% unless user_signed_in? %>
+        <%= link_to "Open a Shop", new_registration_path, class: "btn btn-outline btn-lg ml-2" %>
+      <% end %>
+    </div>
+  </div>
 </div>

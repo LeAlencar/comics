@@ -1,29 +1,63 @@
 <div class="max-w-6xl mx-auto p-6">
-  <div class="grid grid-cols-3 gap-6 mb-12">
-    <% if @shop.logo.attached? %>
-      <%= image_tag @shop.logo, class: "w-full h-64 object-cover rounded-lg" %>
-    <% end %>
+  <%# Shop header %>
+  <div class="card bg-base-100 border border-base-200 shadow-sm mb-8">
+    <div class="card-body">
+      <div class="flex flex-col md:flex-row gap-6">
+        <% if @shop.logo.attached? %>
+          <%= image_tag @shop.logo, class: "w-40 h-40 object-cover rounded-xl shrink-0" %>
+        <% else %>
+          <div class="w-40 h-40 bg-base-200 rounded-xl flex items-center justify-center text-4xl shrink-0">🦸</div>
+        <% end %>
 
-    <div class="col-span-2">
-      <h1 class="text-4xl font-bold mb-2"><%= @shop.name %></h1>
-      <p class="text-gray-600 mb-4"><%= @shop.description %></p>
+        <div class="flex-1">
+          <div class="flex items-start justify-between">
+            <h1 class="text-3xl font-bold"><%= @shop.name %></h1>
+            <% if current_user == @shop.user %>
+              <%= link_to "Edit Shop", edit_shop_path(@shop), class: "btn btn-ghost btn-sm" %>
+            <% end %>
+          </div>
+          <p class="text-base-content/60 mt-2 mb-4"><%= @shop.description %></p>
 
-      <div class="space-y-1 text-sm">
-        <p>📍 <%= @shop.address %></p>
-        <p>💬 <%= link_to "WhatsApp", "https://wa.me/#{@shop.whatsapp}", class: "text-blue-600" if @shop.whatsapp %></p>
-        <p>📸 <%= link_to "@#{@shop.instagram}", "https://instagram.com/#{@shop.instagram}", class: "text-blue-600" if @shop.instagram %></p>
+          <div class="flex flex-wrap gap-3 text-sm">
+            <% if @shop.address.present? %>
+              <span>📍 <%= @shop.address %></span>
+            <% end %>
+            <% if @shop.whatsapp.present? %>
+              <%= link_to "💬 WhatsApp", "https://wa.me/#{@shop.whatsapp}", class: "link link-success", target: "_blank" %>
+            <% end %>
+            <% if @shop.instagram.present? %>
+              <%= link_to "📸 @#{@shop.instagram}", "https://instagram.com/#{@shop.instagram}", class: "link link-info", target: "_blank" %>
+            <% end %>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <h2 class="text-2xl font-bold mb-6">Products</h2>
-  <div class="grid grid-cols-4 gap-4">
-    <% @products.each do |product| %>
-      <%= render "products/card", product: product, shop: @shop %>
+  <%# Products grid %>
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold">Products</h2>
+    <% if current_user == @shop.user %>
+      <%= link_to "+ Add Product", new_shop_product_path(@shop), class: "btn btn-primary btn-sm" %>
     <% end %>
   </div>
 
-  <div class="mt-8">
-    <%= paginate @products %>
-  </div>
+  <% if @products.any? %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <% @products.each do |product| %>
+        <%= render "products/card", product: product, shop: @shop %>
+      <% end %>
+    </div>
+    <div class="mt-8 flex justify-center">
+      <%= paginate @products %>
+    </div>
+  <% else %>
+    <div class="text-center py-16 text-base-content/40">
+      <p class="text-5xl mb-4">📦</p>
+      <p class="text-lg">No products yet.</p>
+      <% if current_user == @shop.user %>
+        <%= link_to "Add your first product", new_shop_product_path(@shop), class: "btn btn-primary mt-4" %>
+      <% end %>
+    </div>
+  <% end %>
 </div>

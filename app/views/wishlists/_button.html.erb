@@ -1,0 +1,8 @@
+<div id="wishlist_btn_<%= product.id %>">
+  <% if saved %>
+    <span class="badge badge-success gap-1">♥ Saved</span>
+  <% else %>
+    <%= button_to "♡ Save", wishlists_path(product_id: product.id, shop_id: product.shop_id),
+        method: :post, class: "btn btn-outline btn-sm" %>
+  <% end %>
+</div>

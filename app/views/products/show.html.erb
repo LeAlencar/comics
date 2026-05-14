@@ -1,44 +1,61 @@
 <div class="max-w-4xl mx-auto p-6">
-  <div class="grid grid-cols-2 gap-8">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
     <div>
       <% if @product.cover_image.attached? %>
-        <%= image_tag @product.cover_image, class: "w-full rounded-lg" %>
+        <%= image_tag @product.cover_image, class: "w-full rounded-xl shadow" %>
+      <% else %>
+        <div class="w-full aspect-square bg-base-200 rounded-xl flex items-center justify-center text-base-content/40">
+          No image
+        </div>
       <% end %>
     </div>
 
-    <div class="space-y-6">
+    <div class="flex flex-col gap-4">
       <h1 class="text-3xl font-bold"><%= @product.title %></h1>
 
-      <p class="text-xl font-semibold text-green-600">
+      <p class="text-2xl font-bold text-success">
         $<%= number_with_precision(@product.price, precision: 2) %>
       </p>
 
-      <div class="space-y-2 text-sm">
-        <p><strong>Shop:</strong> <%= link_to @shop.name, @shop, class: "text-blue-600" %></p>
-        <p><strong>Status:</strong> <%= @product.status.titleize %></p>
-        <p><strong>Publisher:</strong> <%= @product.publisher %></p>
-        <p><strong>Category:</strong> <%= @product.category %></p>
+      <div class="flex flex-wrap gap-2">
+        <span class="badge badge-outline"><%= @product.status.titleize %></span>
+        <% if @product.recently_added? %>
+          <span class="badge badge-primary">New</span>
+        <% end %>
+      </div>
+
+      <div class="text-sm space-y-1">
+        <p><span class="font-medium">Shop:</span>
+          <%= link_to @shop.name, @shop, class: "link link-primary" %>
+        </p>
+        <p><span class="font-medium">Publisher:</span> <%= @product.publisher %></p>
+        <p><span class="font-medium">Category:</span> <%= @product.category %></p>
         <% if @product.release_year %>
-          <p><strong>Year:</strong> <%= @product.release_year %></p>
+          <p><span class="font-medium">Year:</span> <%= @product.release_year %></p>
         <% end %>
       </div>
 
       <% if @product.description.present? %>
-        <div class="bg-gray-50 p-4 rounded">
+        <div class="bg-base-200 rounded-lg p-4 text-sm">
           <%= simple_format(@product.description) %>
         </div>
       <% end %>
 
-      <% if user_signed_in? %>
-        <%= button_to "💔 Save", wishlists_path(product_id: @product.id, shop_id: @shop.id),
-            method: :post, class: "btn btn-primary w-full" %>
-
-        <%= link_to "Reserve on WhatsApp",
-            "https://wa.me/#{@shop.whatsapp}?text=I%20am%20interested%20in:%20#{@product.title}",
-            class: "btn btn-success w-full", target: "_blank" %>
-      <% else %>
-        <p class="text-center"><%= link_to "Sign in", new_session_path %> to save products</p>
-      <% end %>
+      <div class="flex flex-col gap-2 mt-2">
+        <% if user_signed_in? %>
+          <%= button_to "♡ Save to Wishlist", wishlists_path(product_id: @product.id, shop_id: @shop.id),
+              method: :post, class: "btn btn-primary w-full" %>
+          <% if @shop.whatsapp.present? %>
+            <%= link_to "💬 Reserve on WhatsApp",
+                "https://wa.me/#{@shop.whatsapp}?text=I%20am%20interested%20in:%20#{CGI.escape(@product.title)}",
+                class: "btn btn-success w-full", target: "_blank" %>
+          <% end %>
+        <% else %>
+          <div class="alert alert-info">
+            <%= link_to "Sign in", new_session_path, class: "link font-medium" %> to save or reserve products.
+          </div>
+        <% end %>
+      </div>
     </div>
   </div>
 </div>

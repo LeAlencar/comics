@@ -1,0 +1,54 @@
+<%= form_with model: [@shop, product], local: true do |f| %>
+  <% if product.errors.any? %>
+    <div role="alert" class="alert alert-error mb-6">
+      <ul class="list-disc list-inside">
+        <% product.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend">Product details</legend>
+
+    <label class="label">Title</label>
+    <%= f.text_field :title, class: "input input-bordered w-full" %>
+
+    <label class="label mt-4">Cover Image</label>
+    <div data-controller="image-preview">
+      <%= f.file_field :cover_image, accept: "image/*", class: "file-input file-input-bordered w-full",
+          data: { image_preview_target: "input", action: "change->image-preview#show" } %>
+      <% if product.cover_image.attached? %>
+        <%= image_tag product.cover_image, class: "h-36 mt-3 object-cover rounded-lg",
+            data: { image_preview_target: "preview" } %>
+      <% else %>
+        <img data-image-preview-target="preview" src="" class="hidden h-36 mt-3 object-cover rounded-lg">
+      <% end %>
+    </div>
+
+    <label class="label mt-4">Price</label>
+    <%= f.number_field :price, step: 0.01, min: 0, class: "input input-bordered w-full" %>
+
+    <label class="label mt-4">Status</label>
+    <%= f.select :status, Product.statuses.keys.map { |s| [s.humanize, s] },
+        {}, class: "select select-bordered w-full" %>
+
+    <label class="label mt-4">Quantity</label>
+    <%= f.number_field :quantity, min: 0, class: "input input-bordered w-full" %>
+
+    <label class="label mt-4">Publisher</label>
+    <%= f.text_field :publisher, class: "input input-bordered w-full" %>
+
+    <label class="label mt-4">Category</label>
+    <%= f.text_field :category, class: "input input-bordered w-full" %>
+
+    <label class="label mt-4">Release Year</label>
+    <%= f.number_field :release_year, class: "input input-bordered w-full" %>
+
+    <label class="label mt-4">Description</label>
+    <%= f.text_area :description, rows: 4, class: "textarea textarea-bordered w-full" %>
+
+    <%= f.submit class: "btn btn-primary w-full mt-6" %>
+  </fieldset>
+<% end %>

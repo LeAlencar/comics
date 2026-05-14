@@ -1,31 +1,40 @@
-<div class="max-w-md mx-auto mt-10">
-  <h1 class="text-2xl font-bold mb-6">Sign Up</h1>
-  <%= form_with url: registrations_path, scope: :user, local: true do |form| %>
-    <% if @user.errors.any? %>
-      <div id="error_explanation" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-        <h2><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h2>
-        <ul>
-          <% @user.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
-    <div class="mb-4">
-      <%= form.label :email_address %>
-      <%= form.email_field :email_address, class: "w-full px-3 py-2 border rounded" %>
+<div class="min-h-[80vh] flex items-center justify-center px-4">
+  <div class="card bg-base-100 border border-base-200 shadow-sm w-full max-w-md">
+    <div class="card-body">
+      <h1 class="card-title text-2xl mb-2">Create an account</h1>
+
+      <% if @user.errors.any? %>
+        <div role="alert" class="alert alert-error mb-4">
+          <ul class="list-disc list-inside text-sm">
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= form_with url: registrations_path, scope: :user, local: true do |form| %>
+        <fieldset class="fieldset gap-4">
+          <label class="label">Email</label>
+          <%= form.email_field :email_address, class: "input input-bordered w-full",
+              placeholder: "you@example.com" %>
+
+          <label class="label">Password</label>
+          <%= form.password_field :password, class: "input input-bordered w-full",
+              placeholder: "••••••••" %>
+
+          <label class="label">Confirm password</label>
+          <%= form.password_field :password_confirmation, class: "input input-bordered w-full",
+              placeholder: "••••••••" %>
+
+          <%= form.submit "Sign up", class: "btn btn-primary w-full mt-2" %>
+        </fieldset>
+      <% end %>
+
+      <div class="divider text-sm">or</div>
+      <p class="text-center text-sm">
+        Already have an account? <%= link_to "Sign in", new_session_path, class: "link link-primary" %>
+      </p>
     </div>
-    <div class="mb-4">
-      <%= form.label :password %>
-      <%= form.password_field :password, class: "w-full px-3 py-2 border rounded" %>
-    </div>
-    <div class="mb-4">
-      <%= form.label :password_confirmation %>
-      <%= form.password_field :password_confirmation, class: "w-full px-3 py-2 border rounded" %>
-    </div>
-    <%= form.submit "Sign Up", class: "w-full bg-blue-600 text-white py-2 rounded" %>
-  <% end %>
-  <p class="mt-4 text-center">
-    Already have an account? <%= link_to "Log in", new_session_path %>
-  </p>
+  </div>
 </div>
